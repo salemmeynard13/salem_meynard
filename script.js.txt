@@ -1,0 +1,438 @@
+const content = document.getElementById("content");
+
+// HOME
+document.getElementById("homeBtn").addEventListener("click", () => {
+    // List of animals with only their real names
+    const animalList = [
+        { emoji: "🦁", name: "Lion" },
+        { emoji: "🐬", name: "Dolphin" },
+        { emoji: "🐯", name: "Tiger" },
+        { emoji: "🐘", name: "Elephant" },
+        { emoji: "🦉", name: "Owl" },
+        { emoji: "🦊", name: "Fox" },
+        { emoji: "🐆", name: "Cheetah" },
+        { emoji: "🦈", name: "Shark" },
+        { emoji: "🦜", name: "Parrot" },
+        { emoji: "🐻", name: "Bear" },
+        { emoji: "🐢", name: "Turtle" },
+        { emoji: "🦅", name: "Eagle" }
+    ];
+
+    // Shuffle and pick 6 random animals (2 rows × 3)
+    const shuffled = [...animalList].sort(() => 0.5 - Math.random());
+    const selectedAnimals = shuffled.slice(0, 6);
+
+    // Generate HTML rows
+    let animalRows = "";
+    for (let i = 0; i < selectedAnimals.length; i += 3) {
+        const rowAnimals = selectedAnimals.slice(i, i + 3);
+        animalRows += `
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin: 20px 0;">
+                ${rowAnimals.map(animal => `
+                    <div style="
+                        border: 2px solid #333;
+                        border-radius: 12px;
+                        padding: 25px 15px;
+                        text-align: center;
+                        background: linear-gradient(145deg, #f0f0f0, #ffffff);
+                        box-shadow: 8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff;
+                        transition: all 0.3s ease;
+                        transform: perspective(500px) rotateX(5deg);
+                    "
+                    onmouseover="this.style.transform='perspective(500px) rotateX(0deg) scale(1.05)'; this.style.boxShadow='12px 12px 20px #b8b8b8, -12px -12px 20px #ffffff';"
+                    onmouseout="this.style.transform='perspective(500px) rotateX(5deg) scale(1)'; this.style.boxShadow='8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff';">
+                        <p style="
+                            font-size: 50px;
+                            margin: 12px 0;
+                            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+                            transform: translateZ(15px);
+                        ">${animal.emoji}</p>
+                        <h3 style="color: #222; margin: 0; text-shadow: 1px 1px 2px #aaa; font-size: 20px;">${animal.name}</h3>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+
+    // Insert content
+    content.innerHTML = `
+        <h2 style="text-align: center; margin-bottom: 30px; text-shadow: 2px 2px 3px #ccc;">Home</h2>
+        ${animalRows}
+    `;
+});
+
+
+// ABOUT
+document.getElementById("aboutBtn").addEventListener("click", () => {
+    content.innerHTML = `
+        <h2>About </h2>
+        <p>Hi! I’m someone who really loves staying active and having fun. My favorite hobbies are playing basketball, enjoying the fast-paced action of sepak takraw, and spending time playing online games—each one brings me so much joy and excitement.</p>
+        <p>Whether I’m on the court, on the field, or exploring virtual worlds, I always give my best and enjoy every moment. These activities also taught me teamwork, focus, and how to have a good time with friends.</p>
+    
+      <h2> SEPAK TAKRAW <h2>
+      <h2> BASKETBALL <h2>
+      <h2> MOBILE LEGEND <h2>
+
+          
+      
+        `;
+});
+
+// EXERCISE MENU
+document.getElementById("exerciseBtn").addEventListener("click", () => {
+    content.innerHTML = `
+        <h2>Exercises</h2>
+
+        <button onclick="showExercise(2)">Exercise 2</button>
+        <button onclick="showExercise(3)">Exercise 3</button>
+        <button onclick="showExercise(4)">Exercise 4</button>
+    `;
+});
+
+// SHOW EACH EXERCISE
+function showExercise(num) {
+
+    // EXERCISE 2 → NEW ACTIVITIES
+    if (num === 2) {
+        content.innerHTML = `
+            <h2>Exercise 2</h2>
+            <div id="activities"></div>
+            <div id="activityContent"></div>
+        `;
+
+        let activitiesDiv = document.getElementById("activities");
+        let activityContent = document.getElementById("activityContent");
+
+        // --- NEW ACTIVITIES FOR EXERCISE 2 ---
+
+        // Activity 1: Display Messages
+        let activity1Btn = document.createElement("button");
+        activity1Btn.textContent = "Activity 1";
+        activity1Btn.addEventListener("click", () => {
+            activityContent.innerHTML = `
+                <h3>Activity 1: Display Messages</h3>
+                <p>Check the console and the alert box!</p>
+            `;
+            alert("SALEM, MEYNARD LOBERIANO!"); // Display message using alert()
+            console.log("This is a console log message."); // Display message using console.log()
+        });
+        activitiesDiv.appendChild(activity1Btn);
+
+        // Activity 2: Variables and Data Types
+let activity2Btn = document.createElement("button");
+activity2Btn.textContent = "Activity 2";
+activity2Btn.addEventListener("click", () => {
+    activityContent.innerHTML = `
+        <h3>Activity 2: Variables and Data Types</h3>
+        <p>Check the console for variable outputs.</p>
+    `;
+    // Strings should be enclosed in quotes
+    let name = "Meynard"; // string
+    let age = 20; // number
+    let isStudent = true; // boolean
+
+    // alert() can only take one argument. For multiple values, use template literals or console.log
+    console.log("Name:", name);
+    console.log("Age:", age);
+    console.log("Is Student:", isStudent);
+
+    alert(`My name is ${name}, I am ${age} years old.`);
+});
+activitiesDiv.appendChild(activity2Btn);
+
+// Activity 3: Simple Calculator
+let activity3Btn = document.createElement("button");
+activity3Btn.textContent = "Activity 3";
+activity3Btn.addEventListener("click", () => {
+    activityContent.innerHTML = `
+        <h3>Activity 3: Simple Calculator</h3>
+        <p>Check the console for calculation results.</p>
+    `;
+    let number1 = 15;
+    let number2 = 5;
+
+    let sum = number1 + number2;
+    let difference = number1 - number2;
+    let product = number1 * number2;
+    let quotient = number1 / number2;
+
+    alert(`Numbers: ${number1}, ${number2}`);
+    // Corrected alert calls to use template literals or console.log
+    alert(`Sum: ${sum}`);
+    alert(`Difference: ${difference}`);
+    alert(`Product: ${product}`); // Corrected from calert to alert
+    alert(`Quotient: ${quotient}`);
+});
+activitiesDiv.appendChild(activity3Btn);
+        // Activity 4: User Input using prompt()
+        let activity4Btn = document.createElement("button");
+        activity4Btn.textContent = "Activity 4";
+        activity4Btn.addEventListener("click", () => {
+            activityContent.innerHTML = `
+                <h3>Activity 4: User Input</h3>
+                <p>An alert box will appear after you enter your details.</p>
+            `;
+            let userName = prompt("Please enter your name:");
+            let favoriteNumber = prompt("What is your favorite number?");
+
+            // Convert favoriteNumber to a number if needed for calculations,
+            // but for display, string is fine.
+            alert(`Hello ${userName}! Your favorite number is ${favoriteNumber}.`);
+        });
+        activitiesDiv.appendChild(activity4Btn);
+
+        // Activity 5: Conditional Statements
+        let activity5Btn = document.createElement("button");
+        activity5Btn.textContent = "Activity 5";
+        activity5Btn.addEventListener("click", () => {
+            activityContent.innerHTML = `
+                <h3>Activity 5: Conditional Statements</h3>
+                <p>Enter your age to see eligibility.</p>
+            `;
+            let userAge = prompt("Please enter your age:");
+            userAge = parseInt(userAge); // Convert input to an integer
+
+            if (!isNaN(userAge)) { // Check if the conversion was successful
+                if (userAge >= 18) {
+                    activityContent.innerHTML += `<p>You are eligible.</p>`;
+                } else {
+                    activityContent.innerHTML += `<p>You are not eligible.</p>`;
+                }
+            } else {
+                activityContent.innerHTML += `<p>Invalid age entered.</p>`;
+            }
+        });
+        activitiesDiv.appendChild(activity5Btn);
+
+        // Activity 6: Loops (Basic)
+        let activity6Btn = document.createElement("button");
+        activity6Btn.textContent = "Activity 6";
+        activity6Btn.addEventListener("click", () => {
+            activityContent.innerHTML = `
+                <h3>Activity 6: Loops</h3>
+                <p>Check the console for loop outputs.</p>
+            `;
+
+            // For loop
+            alert("--- For Loop (1 to 10) ---");
+            for (let i = 1; i <= 10; i++) {
+                console.log(i);
+            }
+
+            // While loop
+            alert("--- While Loop (10 to 1) ---");
+            let j = 10;
+            while (j >= 1) {
+                console.log(j);
+                j--;
+            }
+        });
+        activitiesDiv.appendChild(activity6Btn);
+
+        // Activity 7: JavaScript and HTML Interaction
+        // ASSUMPTION: You will add a button with id="activity7Btn" in your index.html
+        let activity7Btn = document.createElement("button");
+        activity7Btn.textContent = "Activity 7";
+        activity7Btn.addEventListener("click", () => {
+            activityContent.innerHTML = `
+                <h3>Activity 7: JavaScript and HTML Interaction</h3>
+                <p>Click the button below (or the one in your HTML if you added it).</p>
+                <button id="dynamicActivity7Btn">Click Me (Dynamic)</button>
+            `;
+
+            // Using addEventListener for the dynamically created button
+            document.getElementById("dynamicActivity7Btn").addEventListener("click", () => {
+                alert("Button Clicked!");
+            });
+
+            // If you have a button in your HTML with id="activity7Btn",
+            // you can also add an event listener for it here, like this:
+            /*
+            const htmlButton = document.getElementById("activity7Btn");
+            if (htmlButton) {
+                htmlButton.addEventListener("click", () => {
+                    alert("Button Clicked!");
+                });
+            }
+            */
+        });
+        activitiesDiv.appendChild(activity7Btn);
+
+        // --- END OF NEW ACTIVITIES ---
+
+        // NOTE: The original loop for Exercise 2 activities (1-8) has been removed
+        // to make way for these new, specifically named activities.
+        // If you intended to keep the original structure and just add more,
+        // you would need to adjust the loop's range or add more `else if (i === ...)` blocks.
+    }
+
+    // EXERCISE 3 → ACTIVITIES (Transferred from original Exercise 2)
+    else if (num === 3) {
+        content.innerHTML = `
+            <h2>Exercise 3</h2>
+            <div id="activities"></div>
+            <div id="activityContent"></div>
+        `;
+
+        let activitiesDiv = document.getElementById("activities");
+        let activityContent = document.getElementById("activityContent");
+
+        // Loop to create buttons for each activity (1 to 8)
+        for (let i = 1; i <= 8; i++) {
+            let btn = document.createElement("button");
+            btn.textContent = "Activity " + i;
+
+            btn.addEventListener("click", () => {
+                // Logic for each activity transferred from original Exercise 2
+                if (i === 1) {
+                    activityContent.innerHTML = `
+                        <h3>Activity 1</h3>
+                        <button id="bgBtn">Change Background</button>
+                    `;
+                    document.getElementById("bgBtn").addEventListener("click", () => {
+                        let mainContentDiv = document.querySelector("#content");
+                        if (mainContentDiv.style.backgroundColor === "lightblue") {
+                            mainContentDiv.style.backgroundColor = "purple";
+                        } else {
+                            mainContentDiv.style.backgroundColor = "lightblue";
+                        }
+                    });
+                } else if (i === 2) {
+                    activityContent.innerHTML = `
+                        <h3>Activity 2</h3>
+                        <button id="darkBtn">Toggle Dark Mode</button>
+                    `;
+                    document.getElementById("darkBtn").addEventListener("click", () => {
+                        document.body.classList.toggle("dark-mode");
+                    });
+                } else if (i === 3) {
+                    activityContent.innerHTML = `
+                        <h3>Activity 3</h3>
+                        <ul id="list"></ul>
+                        <button id="addItem">Add Item</button>
+                    `;
+                    document.getElementById("addItem").addEventListener("click", () => {
+                        let li = document.createElement("li");
+                        li.textContent = "New Item";
+                        document.getElementById("list").appendChild(li);
+                    });
+                } else if (i === 4) {
+                    activityContent.innerHTML = `
+                        <h3>Activity 4</h3>
+                        <p id="para">Gwapo si MEYNARD L SALEM.</p>
+                        <button id="removeBtn">Remove</button>
+                    `;
+                    document.getElementById("removeBtn").addEventListener("click", () => {
+                        document.getElementById("para").remove();
+                    });
+                } else if (i === 5) {
+                    activityContent.innerHTML = `
+                        <h3>Activity 5</h3>
+                        <input type="text" id="textInput">
+                        <p>Characters: <span id="count">0</span></p>
+                    `;
+                    document.getElementById("textInput").addEventListener("input", (e) => {
+                        document.getElementById("count").textContent = e.target.value.length;
+                    });
+                } else if (i === 6) {
+                    activityContent.innerHTML = `
+                        <h3>Activity 6</h3>
+                        <input type="number" id="num1">
+                        <input type="number" id="num2">
+                        <button id="addBtn">Add</button>
+                        <p id="sum"></p>
+                    `;
+                    document.getElementById("addBtn").addEventListener("click", () => {
+                        let n1 = Number(document.getElementById("num1").value);
+                        let n2 = Number(document.getElementById("num2").value);
+                        document.getElementById("sum").textContent = "Sum: " + (n1 + n2);
+                    });
+                } else if (i === 7) {
+                    const imagePaths = [
+                        'pic1.png',
+                        'pic2.png',
+                        'pic3.png'
+                    ];
+
+                    activityContent.innerHTML = `
+                        <h3>Activity 7</h3>
+                        <img id="img" src="${imagePaths[0]}" alt="Activity 7 Image" class="activity-image">
+                        <br><br>
+                        <button id="changeImageBtn">Change Image</button>
+                    `;
+
+                    const imageElement = document.getElementById("img");
+                    const changeImageButton = document.getElementById("changeImageBtn");
+                    let currentImageIndex = 0;
+
+                    changeImageButton.addEventListener("click", () => {
+                        currentImageIndex = (currentImageIndex + 1) % imagePaths.length;
+                        imageElement.src = imagePaths[currentImageIndex];
+                    });
+                } else if (i === 8) {
+                    activityContent.innerHTML = `
+                        <h3>Activity 8</h3>
+                        <input type="text" id="todoInput">
+                        <button id="addTodo">Add</button>
+                        <ul id="todoList"></ul>
+                    `;
+                    document.getElementById("addTodo").addEventListener("click", () => {
+                        let val = document.getElementById("todoInput").value;
+                        if (val.trim() !== "") {
+                            let li = document.createElement("li");
+                            li.textContent = val;
+                            document.getElementById("todoList").appendChild(li);
+                            document.getElementById("todoInput").value = "";
+                        }
+                    });
+                }
+            });
+            activitiesDiv.appendChild(btn);
+        }
+    }
+
+    // EXERCISE 4 (GRADE CALCULATOR)
+    else if (num === 4) {
+        content.innerHTML = `
+            <h2>Exercise 4 - Grade Calculator</h2>
+
+            <p>Quiz: <input type="number" id="quiz"></p>
+            <p>Exam: <input type="number" id="exam"></p>
+            <p>MCO: <input type="number" id="mco"></p>
+
+            <button class="calc" id="calcBtn">Calculate Grade</button>
+            <button class="calc" id="resetBtn">Reset</button>
+
+            <h3 id="result"></h3>
+        `;
+
+        // CALCULATE
+       document.getElementById("calcBtn").addEventListener("click", () => {
+
+            let quiz = Number(document.getElementById("quiz").value);
+            let exam = Number(document.getElementById("exam").value);
+            let mco = Number(document.getElementById("mco").value);
+
+            let grade = (quiz * 0.2) + (exam * 0.3) + (mco * 0.5);
+
+            let equivalent = "";
+
+            if (grade >= 90) equivalent = "A";
+            else if (grade >= 80) equivalent = "B";
+            else if (grade >= 70) equivalent = "C";
+            else if (grade >= 60) equivalent = "D";
+            else equivalent = "F";
+
+            document.getElementById("result").innerHTML =
+                "Final Grade: " + grade.toFixed(2) + "<br>Grade: " + equivalent;
+        });
+
+        // RESET
+        document.getElementById("resetBtn").addEventListener("click", () => {
+            document.getElementById("quiz").value = "";
+            document.getElementById("exam").value = "";
+            document.getElementById("mco").value = "";
+            document.getElementById("result").innerHTML = "";
+        });
+    }
+}
